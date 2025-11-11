@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# SonarQube Configuration
+# Copy this file to sonar-config.sh and update with your actual values
+
+export SONAR_HOST_URL="http://localhost:9000"
+export SONAR_TOKEN="your-sonarqube-token-here"
