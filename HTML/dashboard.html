@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        /* Duplicate styles */
+        .header { color: blue; }
+        .header { color: blue; }
+
+        /* Unused styles */
+        .never-used { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Missing semantic HTML5 elements -->
+    <div class="header">
+        <div class="logo">Company Name</div>
+        <div class="nav">
+            <a href="javascript:void(0)" onclick="navigate('home')">Home</a>
+            <a href="javascript:void(0)" onclick="navigate('profile')">Profile</a>
+        </div>
+    </div>
+
+    <!-- Inline event handlers - security risk -->
+    <button onclick="deleteAccount()">Delete Account</button>
+
+    <!-- Missing ARIA labels -->
+    <div id="user-data"></div>
+
+    <!-- Hardcoded sensitive data -->
+    <script>
+        const config = {
+            apiUrl: "https://api.example.com",
+            apiKey: "pk_live_1234567890",
+            secretKey: "sk_live_0987654321"
+        };
+
+        // DOM-based XSS
+        function navigate(page) {
+            var url = location.hash.substring(1);
+            document.body.innerHTML = url; // XSS vulnerability
+        }
+
+        // Unsafe dynamic HTML generation
+        function showUserData(userData) {
+            var html = "<div>" + userData.name + "</div>";
+            html += "<div>" + userData.email + "</div>";
+            document.getElementById("user-data").innerHTML = html;
+        }
+
+        // LocalStorage for sensitive data
+        function saveCredentials(user, pass) {
+            localStorage.setItem("username", user);
+            localStorage.setItem("password", pass); // Insecure storage
+        }
+
+        // No error handling
+        function loadData() {
+            var data = JSON.parse(undefined);
+            return data;
+        }
+    </script>
+
+    <!-- Mixed content (if served over HTTPS) -->
+    <img src="http://example.com/image.jpg">
+
+    <!-- Target="_blank" without rel="noopener noreferrer" -->
+    <a href="https://external-site.com" target="_blank">External Link</a>
+
+    <!-- Empty elements -->
+    <div></div>
+    <span></span>
+</body>
+</html>

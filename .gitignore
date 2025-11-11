@@ -1,0 +1,22 @@
+# SonarQube credentials (DO NOT COMMIT)
+sonar-config.sh
+
+# Build artifacts
+*/build/
+*/bin/
+*/obj/
+
+# SonarQube scanner work directories
+.scannerwork/
+*/.scannerwork/
+*/.sonarqube/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <script>
+        // Hardcoded API key
+        var API_KEY = "sk-1234567890abcdef";
+
+        // XSS vulnerability
+        function displayMessage(msg) {
+            document.getElementById("message").innerHTML = msg; // XSS risk
+        }
+
+        // Insecure authentication
+        function login() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            // Credentials sent in URL - insecure
+            window.location = "home.html?user=" + username + "&pass=" + password;
+        }
+
+        // Eval usage
+        function processInput(input) {
+            eval(input); // Code injection risk
+        }
+    </script>
+</head>
+<body>
+    <!-- Missing CSRF token -->
+    <form action="login.php" method="get"> <!-- Should use POST -->
+        <h2>Login</h2>
+
+        <!-- No input validation -->
+        <input type="text" id="username" name="username" placeholder="Username">
+
+        <!-- Password in plain text, no autocomplete off -->
+        <input type="text" id="password" name="password" placeholder="Password">
+
+        <button type="button" onclick="login()">Login</button>
+    </form>
+
+    <!-- Inline styles - code smell -->
+    <div id="message" style="color: red; font-size: 14px;"></div>
+
+    <!-- Deprecated tags -->
+    <center>
+        <font color="blue">Welcome to our site</font>
+    </center>
+
+    <!-- Missing alt attributes for accessibility -->
+    <img src="logo.png">
+
+    <!-- External script without integrity check -->
+    <script src="https://example.com/external.js"></script>
+
+    <!-- Autocomplete enabled on sensitive fields -->
+    <form>
+        <input type="text" name="credit-card" placeholder="Credit Card">
+        <input type="text" name="ssn" placeholder="SSN">
+    </form>
+
+    <!-- Missing X-Frame-Options, allowing clickjacking -->
+    <!-- Missing Content-Security-Policy -->
+
+    <!-- Commented out sensitive information -->
+    <!-- Admin password: admin123 -->
+    <!-- Database: server=prod-db.example.com;user=admin;pwd=Pass123 -->
+</body>
+</html>
